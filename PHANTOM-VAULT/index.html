@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PHANTOM VAULT</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="watermark"></div>
+    <div class="app-container">
+        <header>
+            <div class="logo-container neon-aura">
+                <img src="logo.png" alt="PHANTOM logo" class="logo-img">
+                <div class="logo-text glitch" data-text="PHANTOM_VAULT">PHANTOM_VAULT</div>
+            </div>
+            <div class="status-indicator">
+                <span class="dot"></span>
+                <span id="connection-status">SECURE_UPLINK_ESTABLISHED</span>
+            </div>
+        </header>
+        <main id="main-content">
+            <section id="terminal-boot" class="terminal-card">
+                <div class="terminal-title">System Initialization</div>
+                <div id="boot-log" class="decryption-log">
+                    <div class="log-entry">Loading kernel... OK</div>
+                    <div class="log-entry">Initializing encryption protocols... OK</div>
+                    <div class="log-entry">establishing secure channel... OK</div>
+                </div>
+                <div class="mt-4 text-center">
+                    <button id="show-access" class="btn">Connect_to_Neutral_Network</button>
+                </div>
+            </section>
+            <section id="admin-view" class="terminal-card hidden">
+                <div class="terminal-title">Admin_Uplink // File_Encryption</div>
+                <form id="upload-form">
+                    <div class="input-group">
+                        <label for="admin-key">Admin_Secret_Key</label>
+                        <input type="password" id="admin-key" placeholder="Enter master key..." required>
+                    </div>
+                    <div class="input-group">
+                        <label for="file-input">Select_Payloads (Multiple)</label>
+                        <input type="file" id="file-input" multiple required>
+                    </div>
+                    <div class="input-group">
+                        <label for="expiry">Self_Destruct_Timer</label>
+                        <select id="expiry">
+                            <option value="3600">1 Hour</option>
+                            <option value="86400">24 Hours</option>
+                            <option value="604800">7 Days</option>
+                            <option value="0">Single Access Only</option>
+                        </select>
+                    </div>
+                    <div class="mt-4">
+                        <button type="submit" class="btn" id="encrypt-btn">Encrypt_&_Upload_All</button>
+                        <button type="button" class="btn btn-secondary back-btn">Cancel</button>
+                    </div>
+                </form>
+                <div id="upload-status" class="mt-4 hidden">
+                    <div class="decryption-log" id="admin-log"></div>
+                    <div id="share-link-container" class="mt-4 hidden">
+                        <label>Secure_Dead_Drop_Link</label>
+                        <div style="display: flex; gap: 0.5rem;">
+                            <input type="text" id="share-link" readonly>
+                            <button class="btn btn-secondary" id="copy-link">Copy</button>
+                        </div>
+                    </div>
+                </div>
+                <div id="vault-management" class="mt-8">
+                    <div class="terminal-title">Active_Vault_Informatics</div>
+                    <div class="file-table-container">
+                        <table class="terminal-table">
+                            <thead>
+                                <tr>
+                                    <th>VAULT_ID</th>
+                                    <th>FILES</th>
+                                    <th>EXPIRY_REMAINING</th>
+                                    <th>ACTION</th>
+                                </tr>
+                            </thead>
+                            <tbody id="management-list-body">
+                                <tr><td colspan="4" class="text-center">Awaiting authentication...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="mt-4 text-center">
+                        <button id="refresh-vaults" class="btn btn-secondary" type="button">Refresh_Registry</button>
+                    </div>
+                </div>
+            </section>
+            <section id="viewer-view" class="terminal-card hidden">
+                <div class="terminal-title">Vault_Access // Multi_Payload_Manifest</div>
+                <div id="decryption-sequence">
+                    <div id="viewer-log" class="decryption-log">
+                        <div class="log-entry">Awaiting decryption key from fragment...</div>
+                    </div>
+                    <div id="file-ready" class="mt-4 hidden">
+                        <p class="text-accent text-center mb-4">MANIFEST RESTORED. SELECT_OBJECT_FOR_PREVIEW.</p>
+                        <div class="file-table-container">
+                            <table class="terminal-table">
+                                <thead>
+                                    <tr>
+                                        <th>NAME</th>
+                                        <th>TYPE</th>
+                                        <th>SIZE</th>
+                                        <th>STATUS</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="file-list-body"></tbody>
+                            </table>
+                        </div>
+                        <div id="content-preview" class="content-preview mt-4"></div>
+                        <div class="btn-group">
+                            <button type="button" class="btn btn-secondary back-btn">Terminate_Session</button>
+                        </div>
+                    </div>
+                </div>
+                <div id="viewer-controls" class="mt-4 text-center">
+                    <button type="button" class="btn btn-secondary back-btn">Abort_Sequence</button>
+                </div>
+            </section>
+        </main>
+        <footer class="mt-4 text-center" style="font-size: 0.7rem; opacity: 0.5;">
+            PHANTOM_VAULT_V1.0 // ZERO_KNOWLEDGE // ENCRYPTED_AT_REST
+        </footer>
+    </div>
+    <script src="src/js/crypto.js" type="module"></script>
+    <script src="src/js/app.js" type="module"></script>
+</body>
+</html>
