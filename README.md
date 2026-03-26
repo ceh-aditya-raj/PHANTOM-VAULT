@@ -1,7 +1,7 @@
 # PHANTOM VAULT
 ### Virtual Stealth Storage // Zero Knowledge // Client-Side Encryption
 
-![Phantom Vault Logo](logo.png)
+![Phantom Vault Logo](PHANTOM-VAULT/logo.png)
 
 > **"What the eyes cannot see, the server cannot leak."**
 
